@@ -5,8 +5,8 @@ QuarkPhysics is a 2D physics engine designed for games. Its goal is to provide a
 ## Fundamentals:
 Here, you will find the core working principles of the physics engine and tutorials for the most common use cases.
 
-1. Getting Started. 
-2. Creating a New QBody and a new QMesh
+1. Getting Started: Creating a Physics World. 
+2. Creating a New QBodyNode and a New QMeshNode.
 3. What's QMeshNode and How it Works?
 4. Creating and Using QRigidBodyNode.
 5. Creating and Using QSoftBodyNode.
