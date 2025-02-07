@@ -1,9 +1,11 @@
-Welcome to the wiki page of the `Godot-QuarkPhysics` extension. Here, you will find information on how to use the physics engine, its general logic, and API documentation. 
+Welcome to the wiki page of the `Godot-QuarkPhysics` extension. Here, you will find information on how to use the physics engine, its core principles, and API documentation.
 
-QuarkPhysics is a 2D physics engine designed for games. Its goal is to provide a reasonable approach to simulate rigid bodies, soft bodies, and different physics models together. It currently supports rigid body dynamics and many soft body dynamics you may need, with fluid dynamics coming soon. QuarkPhysics has a more important mission—it is not a closed-box system that works in isolation. If you understand how it works, you can add the features and constraints you need without breaking the simulation, just like built-in functionalities. This is crucial for game development; it's not just you adapting to the physics engine—the physics engine should adapt to you. 
+QuarkPhysics is a 2D physics engine designed for games. Its goal is to provide a practical approach to simulating rigid bodies, soft bodies, and various physics models together. It currently supports rigid body dynamics and many soft body dynamics you may need, with fluid dynamics coming soon.
+
+QuarkPhysics has a greater mission—it is not a closed-box system that works in isolation. If you understand how it works, you can add the features and constraints you need without breaking the simulation, just like built-in functionalities. This is crucial for game development; it’s not just you adapting to the physics engine—the physics engine should adapt to you.
 
 ## Fundamentals:
-Here, you will find the core working principles of the physics engine and tutorials for the most common use cases.
+Here, you will find the core working principles of the physics engine, along with tutorials for the most common use cases.
 
 1. Getting Started: Creating a Physics World. 
 2. Creating a New QBodyNode and a New QMeshNode.
@@ -17,7 +19,7 @@ Here, you will find the core working principles of the physics engine and tutori
 9. Creating and Using QJointObject.
 10. Creating and Using QSpringObject.
 11. Creating and Using QAngleConstraintObject.
-12. Take Full Control of QMeshNode Features. 
+12. Taking Full Control of QMeshNode Features
  
 
 ## Nodes and Objects(GDScript API): 
