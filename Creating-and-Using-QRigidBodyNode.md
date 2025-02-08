@@ -36,25 +36,38 @@ For this, we use the pre_step event signal of the QBodyNode objects. Any changes
 
 ```
 func _ready() -> void:
+  # Connecting the `pre_step` signal of the QBodyNode
   connect("pre_step",on_pre_step)
 func on_pre_step() :
-  # You can change position and rotation directly.
+  # # You can change the position and rotation directly.
   #Add 10 pixel to right direction per frame to QRigidBody
   set_body_position (get_body_position()+Vector2.RIGHT*10.0, false )
   add_body_position( Vector2.RIGHT*10.0 )
 
-  # Add 1 degree angular velocity per frame directly
+  # Add 1 degree of angular velocity per frame directly
   set_body_rotation (get_body_rotation()+ (PI/180.0) )
   set_body_rotation_degree (get_body_rotation_degree()+1.0 )
   add_body_rotation( (PI/180.0) )
   add_body_rotation_degree(1.0)
 
-  # You can apply a force directly 
-  # #Apply 10 pixel force to right direction per frame to QRigidBodyNode
+  # You can apply a forces directly  
+  # Apply a 10-pixel force to the right direction per frame to the QRigidBodyNode
   apply_force( Vector2.RIGHT*10)
-  # Apply 1 degree Angular Force per frame to QRigidBodyNode
+  # Apply a 1-degree angular force per frame to the QRigidBodyNode
   apply_angular_force( PI/180)
 
 
-```
 
+```
+## QRigidBodyNode and the Position and Rotation Relationship with Godot's Node2D
+Simply put, QRigidBodyNode objects update the position, global_position, rotation, and global_rotation properties inherited from Node2D in every frame of the simulation. This means you cannot assign position and rotation directly to these objects through Node2D properties. However, you can still use these Node2D position and rotation properties to get the updated positions and rotations of the physics objects.
+
+## QRigidBodyNode Settings in the Inspector:
+
+***Fixed Rotation*** - `fixed_rotation`: With this setting, the rotation of the rigid body never changes during the simulation and remains fixed.
+
+***Kinematic*** - `kinematic`: This setting determines whether the object behaves kinematically. Kinematic objects do not apply physical interactions like gravity or acceleration. They do not react to collisions with other dynamic objects; they only react to forces.
+
+***Kinematic Collisions*** - `kinematic_collisions`: By default, a kinematic rigid body does not react to collisions with other kinematic rigid bodies. If the object is set to kinematic and kinematic_collisions is set to true, it will be affected by collisions with other kinematic objects.
+
+To learn more about all the methods and properties of QRigidBodyNode, refer to the [QRigidBodyNode page](#).
