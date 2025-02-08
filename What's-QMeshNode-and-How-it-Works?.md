@@ -1,6 +1,6 @@
 ## Why QMesh? Why Not Just Use CollisionShape Like in Every Other 2D Physics Engine?
 
-When switching to an alternative software, seeing a concept you're familiar with under a completely different name and idea can be frustrating. To put it simply, QMeshNode objects are similar to Godot's CollisionShape2D objects. If our physics engine were only concerned with rigid bodies and collision shapes, it might have been named QCollisionShapeNode.
+When switching to an alternative software, seeing a concept you're familiar with under a completely different name and idea can be frustrating. To put it simply, QMeshNode objects are similar to Godot's CollisionShape2D objects but they have many more responsibilities. If our physics engine were only concerned with rigid bodies and collision shapes, it might have been named QCollisionShapeNode.
 
 However, QuarkPhysics is not just about rigid bodies; it also handles soft body dynamics, among other things. For instance, QSoftBodyNode objects require more than just collision shapes. They include particles within a certain radius, springs that connect particles, optional angle constraints, and even additional special settings.
 
