@@ -1,0 +1,46 @@
+QBodyNode is the base class for all body types in QuarkPhysics. It is useful to understand the feature set shared by its derived types, such as QRigidBodyNode, QAreaBodyNode, and QSoftBodyNode. Additionally, this article provides general insights into how a QBodyNode instance functions.
+
+## How Do QBodyNode Types Work?
+
+While knowing the internal workings may not be necessary when using the plugin, understanding the logic behind it can help you feel more comfortable with your use cases. The most crucial method that QBodyNode types must override is the Update method, which is specific to each body type. This method is called at every simulation step and governs all behaviors and constraints of derived body types through this virtual method.
+
+The Godot extension handles things at a higher level and does not allow direct instantiation of a QBodyNode object due to the complexities of adding entirely new dynamics to the physics engine. However, you can create new body types by deriving from QBodyNode's subclasses. For instance, in the original codebase, the QPlatformerBody type is derived from QRigidBodyNode.
+
+## Verlet Velocity Integration: Position and Rotation Properties
+
+QuarkPhysics employs Verlet velocity integration throughout the simulation, meaning that velocities are implicit. What does this mean? In simpler terms, all moving objects in QuarkPhysics store their previous frame's position. The velocity is determined by the difference between the current and previous positions and is then applied accordingly. In other words, the new position dictates the velocity.
+
+Thus, QBodyNode-derived objects have previousPosition and previousRotation properties alongside their position and rotation values. Similarly, QParticleObject has both position and previousPosition properties.
+
+The key to manipulating velocity is modifying the previously stored positions and rotations. For example, if you set an object's position and also update previousPosition to the same value, the object’s velocity will be reset. Generally, we do not need to intervene in this way, as the simulation naturally computes velocities based on position changes. However, understanding this fundamental aspect of the physics engine is crucial.
+
+For example, if you move an object to a different location without adjusting its previous position, the difference between the old and new positions will be interpreted as velocity. Imagine taking a box at the start of a scene and teleporting it to the other side; if done directly, the box will treat this position change as a new velocity, which is usually undesirable. The same applies to rotation.
+
+A QBodyNode-type object’s position and rotation can be modified using the following methods:
+
+```
+##the code will come here...
+```
+
+## Collision Layers
+QBodyNode objects define two layers, functioning similarly to Godot’s physics layer system. These layers are:
+
+* ***layers*** : Defines the layer(s) the QBodyNode object belongs to. Other objects recognize this layer.
+
+* ***collidable_layers*** : Defines which layers the QBodyNode object can collide with.
+
+Since this concept can sometimes be confusing for users of physics engines, an example will help clarify it. Suppose we have two objects, bodyA and bodyB. Before bodyA checks for a collision with bodyB, it verifies whether bodyB's layers match any of its own collidable_layers. If there is no match, the collision test is skipped.
+
+## Physics Properties
+
+Every QBodyNode instance shares a common set of physics properties that define its behavior. These are similar to physics materials in other physics engines:
+
+* ***Mass*** -`mass` : The object's mass. Default is 1.0.
+
+* ***Friction*** - `friction` : The object's dynamic friction coefficient, ranging from 0.0 to 1.0. Default is 0.2.
+
+* ***Static Friction*** - `static_friction`: The object's static friction coefficient, ranging from 0.0 to 1.0. Default is 0.5.
+
+* ***Air Friction*** - `air_friction` : The object's air resistance coefficient, ranging from 0.0 to 1.0. Default is 0.01.
+
+* ***Restitution*** -`restitution` : Defines how much energy the object retains upon collision. This is used for elastic collisions and bouncing objects. Ranges from 0.0 to 1.0, with a default of 0.0.
