@@ -2,9 +2,9 @@ QBodyNode is the base class for all body types in QuarkPhysics. It is useful to 
 
 ## How Do QBodyNode Types Work?
 
-While knowing the internal workings may not be necessary when using the plugin, understanding the logic behind it can help you feel more comfortable with your use cases. The most crucial method that QBodyNode types must override is the Update method, which is specific to each body type. This method is called at every simulation step and governs all behaviors and constraints of derived body types through this virtual method.
+While knowing the internal workings may not be necessary when using the plugin, understanding the logic behind it can help you feel more comfortable with your use cases. The most crucial method that QBodyNode types must override is the `QBody::Update` method, which is specific to each body type. This method is called at every simulation step and governs all behaviors and constraints of derived body types through this virtual method.
 
-The Godot extension handles things at a higher level and does not allow direct instantiation of a QBodyNode object due to the complexities of adding entirely new dynamics to the physics engine. However, you can create new body types by deriving from QBodyNode's subclasses. For instance, in the original codebase, the QPlatformerBody type is derived from QRigidBodyNode.
+The Godot extension handles things at a higher level and does not allow direct instantiation of a QBodyNode object due to the complexities of adding entirely new dynamics to the physics engine. However, you can create new body types by deriving from QBodyNode's subclasses. For instance, in the original codebase, the QPlatformerBody type is derived from QRigidBody.
 
 ## Verlet Velocity Integration: Position and Rotation Properties
 
