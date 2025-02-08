@@ -10,16 +10,17 @@ Here, you will find the core working principles of the physics engine, along wit
 1. [Getting Started: Creating a Physics World](https://github.com/erayzesen/godot-quarkphysics/wiki/Getting-Started:-Creating-a-Physics-World.) 
 2. [Creating a New QBodyNode and a New QMeshNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-a-New-QBodyNode-and-a-New-QMeshNode)
 3. [What's QMeshNode and How it Works?](https://github.com/erayzesen/godot-quarkphysics/wiki/What's-QMeshNode-and-How-it-Works%3F)
-4. [Creating and Using QRigidBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QRigidBodyNode#)
-5. Creating and Using QSoftBodyNode.
-6. Creating and Using QAreaBodyNode.
-7. Creating and Using QPlatformerBodyNode.
-12. Creating and Using QParticleObject.
-8. Creating and Using QRaycastObject.
-9. Creating and Using QJointObject.
-10. Creating and Using QSpringObject.
-11. Creating and Using QAngleConstraintObject.
-12. Taking Full Control of QMeshNode Features
+4. [QBodyNode and Base Features] (#)
+5. [Creating and Using QRigidBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QRigidBodyNode#)
+6. Creating and Using QSoftBodyNode.
+7. Creating and Using QAreaBodyNode.
+8. Creating and Using QPlatformerBodyNode.
+9. Creating and Using QParticleObject.
+10. Creating and Using QRaycastObject.
+11. Creating and Using QJointObject.
+12. Creating and Using QSpringObject.
+13. Creating and Using QAngleConstraintObject.
+14. Taking Full Control of QMeshNode Features
  
 
 ## Nodes and Objects(GDScript API): 
