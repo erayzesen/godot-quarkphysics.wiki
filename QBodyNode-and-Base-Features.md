@@ -25,11 +25,11 @@ A QBodyNode-type object’s position and rotation can be modified using the foll
 ## Collision Layers
 QBodyNode objects define two layers, functioning similarly to Godot’s physics layer system. These layers are:
 
-* ***layers*** : Defines the layer(s) the QBodyNode object belongs to. Other objects recognize this layer.
+* ***layers*** :  Defines which layer(s) the QBodyNode object belongs to. In other words, a QBodyNode object tells other QBodyNode objects, "I exist in these layers."
 
-* ***collidable_layers*** : Defines which layers the QBodyNode object can collide with.
+* ***collidable_layers*** : Defines which layers the QBodyNode object can collide with. That is, a QBodyNode object expects the objects it will collide with to be in these layers.
 
-Since this concept can sometimes be confusing for users of physics engines, an example will help clarify it. Suppose we have two objects, bodyA and bodyB. Before bodyA checks for a collision with bodyB, it verifies whether bodyB's layers match any of its own collidable_layers. If there is no match, the collision test is skipped.
+Since this concept can sometimes be confusing for users of physics engines, an example will help clarify it. For example, let's say we have two objects named bodyA and bodyB. Before bodyA starts a collision test with bodyB, it first checks the layers defined in bodyB's `layers` property. If any of these layers match one of the layers listed in bodyA's `collidable_layers` property, the collision test is performed. Otherwise, the collision test is skipped.
 
 ## Physics Properties
 
