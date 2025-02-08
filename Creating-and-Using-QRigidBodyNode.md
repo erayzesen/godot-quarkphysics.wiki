@@ -1,0 +1,60 @@
+Rigid bodies are essential components in games. In QuarkPhysics, the usage structure of rigid bodies is not much different from other physics engines or Godot's built-in physics system. To simulate rigid bodies, a QMeshNode object with a single radius particle  or a QMeshNode object with more than three particles and a polygon formed by them are sufficient. Contrary to what is commonly thought, rigid bodies in QuarkPhysics are not softened body objects trying to be stiffened.
+
+## What are the advantages?
+Although the usage structure and basic dynamics of rigid bodies in QuarkPhysics are similar to traditional physics engines, the simulation approach is quite different, being position-based, and it offers several advantages. Firstly, we do not have abstracted speeds or force units. For example, a force applied to a rigid body in the x vector simply tells it to move by an x-pixel vector. Then, our velocity integrator (Verlet integrator) generates implicit velocity and acceleration based on this displacement information. In other words, to move a rigid body 10 pixels to the right in QuarkPhysics, you only apply a force of 10 pixels. This gives you a feeling of control similar to the simple approaches used in older 2d games.
+
+## How can I change the position and rotation of a QRigidBodyNode object?
+Controlling rigid bodies while developing game logic has always been a nuisance without disrupting the simulation. However, in QuarkPhysics, there are several alternatives available to control an object without disturbing the simulation.
+
+***Quick Approaches***
+```
+
+# SAFE METHODS TO APPLY EVERY FRAME
+
+#It changes the position of the QRigidBody and the body collides with the world. 
+my_rigid_body.set_body_position_and_collide( Vector2(128,256), false ) 
+
+#It adds a new force to the total force of the QRigidBody for the next frame.
+my_rigid_body.add_force(Vector2(0,12))
+
+#It adds a new angular force to the total force of the QRigidBody for the next frame. 
+my_rigid_body.add_angular_force( 0.05 )
+
+# UNSAFE METHODS TO APPLY EVERY FRAME
+# These methods set the position of the QRigidBody directly.
+my_rigid_body.set_body_position ( Vector(128,256), true )
+my_rigid_body.add_body_position ( Vector(16,32) )
+
+# These methods set the rotation of the QRigidBody directly. 
+my_rigid_body.set_body_rotation (0.1, false)
+my_rigid_body.add_body_rotation(0.1) 
+my_rigid_body.set_body_rotation_degree(60.0, false) 
+
+```
+***More Comprehensive and Flexible Approaches***
+For this, we use the pre_step event signal of the QBodyNode objects. Any changes you make within this event are made before the object enters iterations involving collision and constraints and are reliable.
+
+```
+func _ready() -> void:
+  connect("pre_step",on_pre_step)
+func on_pre_step() :
+  # You can change position and rotation directly.
+  #Add 10 pixel to right direction per frame to QRigidBody
+  set_body_position (get_body_position()+Vector2.RIGHT*10.0, false )
+  add_body_position( Vector2.RIGHT*10.0 )
+
+  # Add 1 degree angular velocity per frame directly
+  set_body_rotation (get_body_rotation()+ (PI/180.0) )
+  set_body_rotation_degree (get_body_rotation_degree()+1.0 )
+  add_body_rotation( (PI/180.0) )
+  add_body_rotation_degree(1.0)
+
+  # You can apply a force directly 
+  # #Apply 10 pixel force to right direction per frame to QRigidBodyNode
+  apply_force( Vector2.RIGHT*10)
+  # Apply 1 degree Angular Force per frame to QRigidBodyNode
+  apply_angular_force( PI/180)
+
+
+```
+
