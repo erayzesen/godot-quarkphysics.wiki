@@ -10,7 +10,7 @@ For these reasons, we refer to them as "mesh" objects. You may not have seen thi
 
 ## How Do QMeshNode and Its Variants Work? Am I Missing Something?
 
-In the original structure of the physics engine, there are no separate types of QMesh objects. Even in the extension, there is technically only one QMeshNode object.
+In the original structure of the physics engine, there are no separate types of QMesh objects. Even in the original code-base, there is technically only one QMesh object.
 
 Objects like QMeshRectNode, QMeshPolygonNode, and QMeshCircleNode simply store data based on your editor settings. When the scene starts, they generate a QMeshNode in the on_enter_tree event using this data. In the original API, the generate structure works like this: [QMesh::CreateWithPolygon()](https://erayzesen.github.io/QuarkPhysics/documentation/structQMesh.html#a75523f7fed5db8b2e3c6aa6e55afac58) ,  [QMesh::CreateWithRectangle()](https://erayzesen.github.io/QuarkPhysics/documentation/structQMesh.html#a46fdef1c61a493ed8bd1673604152af1) ,
 [QMesh::CreateWithCircle()](https://erayzesen.github.io/QuarkPhysics/documentation/structQMesh.html#a3f9aeaed089ee82fa425f8c98ed63f02)
