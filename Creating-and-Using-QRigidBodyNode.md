@@ -83,7 +83,7 @@ Simply put, QRigidBodyNode objects update the position, global_position, rotatio
 
 ***Fixed Rotation*** - `fixed_rotation`: With this setting, the rotation of the rigid body never changes during the simulation and remains fixed.
 
-***Kinematic*** - `kinematic`: This setting determines whether the object behaves kinematically. Kinematic objects do not apply physical interactions like gravity or acceleration. They do not react to collisions with other dynamic objects; they only react to forces.
+***Kinematic*** - `kinematic`: This setting determines whether the object behaves kinematically. Kinematic objects do not respond to physical interactions such as gravity or velocity integrators. Additionally, they do not react to collisions with other dynamic objects; instead, they only react to collisions with dynamic objects during the collision itself.
 
 ***Kinematic Collisions*** - `kinematic_collisions`: By default, a kinematic rigid body does not react to collisions with other kinematic rigid bodies. If the object is set to kinematic and kinematic_collisions is set to true, it will be affected by collisions with other kinematic objects.
 
