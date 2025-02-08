@@ -10,7 +10,7 @@ The Godot extension handles things at a higher level and does not allow direct i
 
 QuarkPhysics employs Verlet velocity integration throughout the simulation, meaning that velocities are implicit. What does this mean? In simpler terms, all moving objects in QuarkPhysics store their previous frame's position. The velocity is determined by the difference between the current and previous positions and is then applied accordingly. In other words, the new position dictates the velocity.
 
-Thus, QBodyNode-derived objects have previousPosition and previousRotation properties alongside their position and rotation values. Similarly, QParticleObject has both position and previousPosition properties.
+Thus, QBodyNode-derived objects have previousPosition and previousRotation properties alongside their position and rotation values. Similarly, QParticleObject has both position and previous position properties.
 
 The key to manipulating velocity is modifying the previously stored positions and rotations. For example, if you set an object's position and also update previousPosition to the same value, the object’s velocity will be reset. Generally, we do not need to intervene in this way, as the simulation naturally computes velocities based on position changes. However, understanding this fundamental aspect of the physics engine is crucial.
 
