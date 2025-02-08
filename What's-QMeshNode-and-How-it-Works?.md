@@ -16,7 +16,7 @@ Objects like QMeshRectNode, QMeshPolygonNode, and QMeshCircleNode simply store d
 [QMesh::CreateWithCircle()](https://erayzesen.github.io/QuarkPhysics/documentation/structQMesh.html#a3f9aeaed089ee82fa425f8c98ed63f02)
 
 
-Since these objects generate a QMeshNode at runtime, you cannot modify their inspector properties during runtime. By the time the simulation starts, the inspector settings have already been used to create particles, springs, collision polygons, and UV maps. From that point on, your focus should be controlling the simulation, not adjusting inspector properties.
+Since these objects generate the real QMesh features at runtime, you cannot modify their inspector properties during runtime. By the time the simulation starts, the inspector settings have already been used to create particles, springs, collision polygons, and UV maps. From that point on, your focus should be controlling the simulation, not adjusting inspector properties.
 
 For example, changing the rectangle_size property of a QMeshRectNode at runtime will have no effect. You might consider this a design flaw in Godot’s workflow, and it is certainly open for debate. However, this design was chosen deliberately to simplify the user experience.
 
