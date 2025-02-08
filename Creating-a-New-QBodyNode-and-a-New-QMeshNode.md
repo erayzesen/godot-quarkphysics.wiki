@@ -21,4 +21,4 @@ my_rigid_body.add_child(my_mesh)
 
 ```
 
-However, I assume you might want to learn more about QMeshNode. For that, you should proceed to the third tutorial.
+However, I assume you might want to learn more about QMeshNode. For that, you should proceed to [the third tutorial](https://github.com/erayzesen/godot-quarkphysics/wiki/What's-QMeshNode-and-How-it-Works%3F).
