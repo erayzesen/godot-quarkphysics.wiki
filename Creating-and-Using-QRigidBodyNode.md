@@ -1,11 +1,11 @@
 Rigid bodies are essential components in games. In QuarkPhysics, the usage structure of rigid bodies is not much different from other physics engines or Godot's built-in physics system. To simulate rigid bodies, a QMeshNode object with a single radius particle  or a QMeshNode object with more than three particles and a polygon formed by them are sufficient. Contrary to what is commonly thought, rigid bodies in QuarkPhysics are not softened body objects trying to be stiffened.
 
-## What are the advantages?
+## What are the Advantages?
 Although the usage structure and basic dynamics of rigid bodies in QuarkPhysics are similar to traditional physics engines, the simulation approach is quite different, being position-based, and it offers several advantages. Firstly, we do not have abstracted speeds or force units. For example, a force applied to a rigid body in the x vector simply tells it to move by an x-pixel vector. Then, our velocity integrator (Verlet integrator) generates implicit velocity and acceleration based on this displacement information. In other words, to move a rigid body 10 pixels to the right in QuarkPhysics, you only apply a force of 10 pixels. This gives you a feeling of control similar to the simple approaches used in older 2d games.
 
-## How to create a QRigidBody object
+## How to Create a QRigidBodyNode Object
 
-You can create a QRigidBody object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QRigidBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
+You can create a QRigidBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QRigidBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
 
 ```
 var my_rigid_body=QRigidBodyNode.new()
@@ -20,7 +20,7 @@ my_rigid_body.add_child(my_mesh)
 ```
 
 
-## How can I change the position and rotation of a QRigidBodyNode object?
+## How can I Change the Position and Rotation of a QRigidBodyNode Object?
 Controlling rigid bodies while developing game logic has always been a nuisance without disrupting the simulation. However, in QuarkPhysics, there are several alternatives available to control an object without disturbing the simulation.
 
 ***Quick Approaches***
