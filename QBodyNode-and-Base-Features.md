@@ -51,6 +51,13 @@ QBodyNode objects define two layers, functioning similarly to Godot’s physics 
 
 Since this concept can sometimes be confusing for users of physics engines, an example will help clarify it. For example, let's say we have two objects named bodyA and bodyB. Before bodyA starts a collision test with bodyB, it first checks the layers defined in bodyB's `layers` property. If any of these layers match one of the layers listed in bodyA's `collidable_layers` property, the collision test is performed. Otherwise, the collision test is skipped.
 
+## Body Modes
+QBodyNode objects have two modes: ***static*** and ***dynamic***.
+* In ***static*** mode, objects do not move. They react to collisions with dynamic objects but are not affected by them. This mode is typically used for stationary platforms and walls in games.
+* In ***dynamic*** mode, objects can move, respond to and influence collisions, change position, and have forces applied to them.
+
+>Note: If you need completely static, non-moving objects, you should use rigid bodies. This is both more performant and more stable for all types of objects.
+
 ## Physics Properties
 
 Every QBodyNode instance shares a common set of physics properties that define its behavior. These are similar to physics materials in other physics engines:
