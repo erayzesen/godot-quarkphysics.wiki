@@ -18,9 +18,30 @@ For example, if you move an object to a different location without adjusting its
 
 A QBodyNode-type object’s position and rotation can be modified using the following methods:
 
+
+```gdscript
+# Methods: 
+#set_body_position(value:Vector2, with_previous_position:bool)  
+#set_body_rotation(angle_radian:float, with_previous_rotation:bool)
+ 
+# Sets the body's position and previous position in a single method. This will reset the velocity to zero.
+set_body_position(Vector2(512,128), true )
+
+# Sets the body's rotation and previous rotation in a single method. This will reset the angular velocity to zero.
+set_body_rotation( PI/2, true)
+
+# Sets the body's position without affecting its velocity.
+set_body_position(Vector2(125,122), false )
+
+# Sets the body's rotation without affecting its angular velocity.
+set_body_rotation( PI/180 , false )
+
+
 ```
-##the code will come here...
-```
+
+You can also directly modify the previous position and rotation using the set_body_previous_position(value: Vector2) and set_body_previous_rotation(angle_radian: float) methods, allowing you to manipulate velocity.
+
+* We want to add velocity to set positions.
 
 ## Collision Layers
 QBodyNode objects define two layers, functioning similarly to Godot’s physics layer system. These layers are:
