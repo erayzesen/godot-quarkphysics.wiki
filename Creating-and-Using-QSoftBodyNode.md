@@ -14,8 +14,50 @@ For this reason, if you want to control QSoftBodyNode objects effectively during
 First, you need to access the QMeshNode children of the QSoftBodyNode. QMeshNode objects allow you to manage and modify particles, springs, angle constraints, UV maps, and, if present, collision polygons. However, in this tutorial, you will primarily learn how to control particles in a preconfigured QSoftBodyNode object.
 
 ```gdscript
-#code will be here.
+# Get the first QMeshNode of the body
+var mesh: QMeshNode = get_mesh_at(0)
+
+# Or, if you know the scene tree, get any QMeshNode using Godot's node hierarchy
+var another_way_for_mesh: QMeshNode = get_node("QMeshRectNode")
+
+# Get the first particle
+var particle = mesh.get_particle_at(0)
+
+# Change the position of the first particle
+particle.set_global_position(Vector2(16, 16))
+
+# Or, directly apply force to the first particle
+particle.apply_force(Vector2(0, -16))
+
+# If you want to loop through the particles of the QMeshNode
+for i in range(mesh.get_particle_count()):
+    var p = mesh.get_particle_at(i)
+    p.set_enabled(false)
+
 ```
+
+You may also want to have safer control over the particles in the simulation. In other words, to ensure that your position changes and applied forces do not disrupt collisions and constraints in your physics world, we can connect to the pre_step signal of QBodyNode.
+
+All modifications made within the pre_step event of a QBodyNode are executed before the physics engine starts processing collisions and constraint iterations for that frame. This allows you to make the desired manipulations and adjustments without conflicting with the physics engine.
+
+In fact, using this approach, you can even implement your own custom constraints.
+
+```gdscript
+func _ready() -> void:
+  #Connect pre_step signal of the body
+  connect("pre_step", on_pre_step)
+		
+	
+func on_pre_step() :
+# Apply a force to all particles of the body
+for i in range(get_mesh_count() ) :
+  var mesh=get_mesh_at(i)
+  for j in range(mesh.get_particle_count() ):
+    var particle=mesh.get_particle_at(j)
+    particle.apply_force(Vector2.RIGHT*2.0 )
+```
+
+>Note: The `set_body_position` and `set_body_rotation` methods inherited from QBodyNode work on QSoftBodyNode objects. However, in a QSoftBodyNode, these methods reposition all particles to their expected locations as if restarting the simulation. This makes them useful for conveniently moving QSoftBodyNode objects from one place to another in the scene.
 
 ## What Is the Difference Between `position` and `global_position` in Particles?
 
