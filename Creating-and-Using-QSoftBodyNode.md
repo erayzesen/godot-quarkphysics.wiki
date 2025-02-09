@@ -38,7 +38,7 @@ With Self Collision, the particles within a QSoftBodyNode collide with each othe
 
 Additionally, if a polygon is defined, it can also collide with itself. The idea of a polygon colliding with itself may seem confusing, but QSoftBodyNode objects are designed to support more complex polygonal structures. For example, in the Welcome scene of the examples project, soft letter objects are created using a single polygon. The extensions of the Q letter, for instance, collide with other extensions of the same polygon.
 
-## What Is Area Preserving?
+## What Is Area Preserving Feature?
 
 When the Area Preserving feature is enabled, the polygon formed by the assigned particles behaves like a gas balloon, and an area conservation constraint is applied at each simulation step.
 
@@ -47,7 +47,7 @@ The default target area is calculated based on the initially defined local posit
 The `area_preserving_rate` property in the Inspector determines the extent to which this target area should be preserved.
 The `area_preserving_rigidity` property determines the stiffness of the constraint applied to maintain the area.
 
-## What Is Shape Matching?
+## What Is Shape Matching Feature?
 
 When the Shape Matching feature is enabled, an ideal template is generated based on the initially defined positions (local positions) of the particles that form the mesh. Free-moving particles are then constrained to follow this template during the simulation.
 
