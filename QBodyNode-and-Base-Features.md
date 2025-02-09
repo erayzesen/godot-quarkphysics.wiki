@@ -39,9 +39,8 @@ set_body_rotation( PI/180 , false )
 
 ```
 
-You can also directly modify the previous position and rotation using the set_body_previous_position(value: Vector2) and set_body_previous_rotation(angle_radian: float) methods, allowing you to manipulate velocity.
+You can also directly modify the previous position and rotation using the `set_body_previous_position(value: Vector2)` and `set_body_previous_rotation(angle_radian: float)` methods, allowing you to manipulate velocity.
 
-* We want to add velocity to set positions.
 
 ## Collision Layers
 QBodyNode objects define two layers, functioning similarly to Godot’s physics layer system. These layers are:
