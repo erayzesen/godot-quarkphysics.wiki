@@ -56,7 +56,7 @@ QBodyNode objects have two modes: ***static*** and ***dynamic***.
 * In ***static*** mode, objects do not move. They react to collisions with dynamic objects but are not affected by them. This mode is typically used for stationary platforms and walls in games.
 * In ***dynamic*** mode, objects can move, respond to and influence collisions, change position, and have forces applied to them.
 
->Note: If you need completely static, non-moving objects, you should use rigid bodies. This is both more performant and more stable for all types of objects.
+>Note: If you need completely static, non-moving objects, you should use rigid bodies. This is both more performant and more stable for all types of bodies.
 
 ## Physics Properties
 
