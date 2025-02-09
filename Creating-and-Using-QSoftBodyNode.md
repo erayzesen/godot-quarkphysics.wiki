@@ -57,6 +57,8 @@ for i in range(get_mesh_count() ) :
     particle.apply_force(Vector2.RIGHT*2.0 )
 ```
 
+If you need to apply the same forces to all particles in a QSoftBodyNode, you can also use the `apply_force` method inherited from QBodyNode. This method applies the same force to all particles within the QSoftBodyNode.
+
 >Note: The `set_body_position` and `set_body_rotation` methods inherited from QBodyNode work on QSoftBodyNode objects. However, in a QSoftBodyNode, these methods reposition all particles to their expected locations as if restarting the simulation. This makes them useful for conveniently moving QSoftBodyNode objects from one place to another in the scene.
 
 ## What Is the Difference Between `position` and `global_position` in Particles?
