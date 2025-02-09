@@ -7,7 +7,7 @@ Although the usage structure and basic dynamics of rigid bodies in QuarkPhysics 
 
 You can create a QRigidBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QRigidBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
 
-```
+```gdscript
 var my_rigid_body=QRigidBodyNode.new()
 my_rigid_body.global_position=Vector2(500,500)
 add_child(my_rigid_body)
@@ -24,7 +24,7 @@ my_rigid_body.add_child(my_mesh)
 Controlling rigid bodies while developing game logic has always been a nuisance without disrupting the simulation. However, in QuarkPhysics, there are several alternatives available to control an object without disturbing the simulation.
 
 ***Quick Approaches***
-```
+```gdscript
 
 # SAFE METHODS TO APPLY EVERY FRAME
 
@@ -51,7 +51,7 @@ my_rigid_body.set_body_rotation_degree(60.0, false)
 ***More Comprehensive and Flexible Approaches***
 For this, we use the pre_step event signal of the QBodyNode objects. Any changes you make within this event are made before the object enters iterations involving collision and constraints and are reliable.
 
-```
+```gdscript
 func _ready() -> void:
   # Connecting the `pre_step` signal of the QBodyNode
   connect("pre_step",on_pre_step)
