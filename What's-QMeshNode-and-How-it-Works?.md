@@ -60,4 +60,4 @@ One of Godot’s great features is that you can convert predefined nodes like QM
 
 ___
 
-For more details on QMeshNode, please check [the QMeshNode page](#).
+To learn more about all the methods and properties of QMeshNode, refer to the [QMeshNode](#) page.
