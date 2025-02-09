@@ -107,4 +107,4 @@ In simple terms, regardless of their position in the physics world, particles ar
 
 ___
 
-To learn more about all the methods and properties of QSoftBodyNode, refer to the [QSoftBodyNode] page(#).
+To learn more about all the methods and properties of QSoftBodyNode, refer to the [QSoftBodyNode](#) page.
