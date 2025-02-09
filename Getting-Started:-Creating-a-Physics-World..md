@@ -59,7 +59,7 @@ In QuarkPhysics, objects follow a hierarchical ownership structure:
 Every QBody belongs to a QWorld.
 Every QMesh belongs to a QBody.
 This structure is also maintained in the Godot plugin. If you want to access the QWorldNode that a QBodyNode belongs to, simply use:
-```
+```gdscript
 var my_world = my_qbody_node.get_world_node()
 
 ```
