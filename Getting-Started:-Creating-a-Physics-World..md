@@ -1,6 +1,6 @@
 To start a physics simulation, you need to add a QWorldNode object to the root of your scene tree. You can do this by pressing Ctrl + A or by clicking the (+) button in the scene tree panel and selecting QWorldNode. In another way, you can do this with code. 
 
-```
+```gdscript
 # In the root node of the scene
 var my_world= QWorldNode.new()
 add_child(my_world)
@@ -69,7 +69,7 @@ var my_world = my_qbody_node.get_world_node()
 Sometimes, you may create a deeply nested structure of QBodyNode objects within the scene tree, making it difficult to access each one individually. Instead, you can use the QWorldNode to retrieve all QBodyNode objects in the scene, even if they are stacked inside different nodes.
 
 The following code snippet disables all QBodyNode objects in the scene by setting their enabled property to false:
-```
+```gdscript
 for i in range(my_world.get_body_count()):
     var body = my_world.get_body_at(i)
     body.enabled = false
@@ -88,7 +88,7 @@ These objects are managed similarly, and QWorldNode provides methods to add, rem
 
 **Adding Objects:**
 The following code demonstrates how to add these objects to the world:
-```
+```gdscript
 #Example: Adding a Joint Object
 var my_joint=QJointObject.new()
 my_joint.configure(rigid_body_a,rigid_body_a.global_position,rigid_body_b.global_position,rigid_body_b)
@@ -109,7 +109,7 @@ my_world.add_raycast(my_raycast)
 **Removing Objects**
 To remove these objects from the world, use the following code:
 
-```
+```gdscript
 # Example: Removing a joint
 world.remove_joint(my_joint)
 
@@ -123,7 +123,7 @@ world.remove_spring(my_spring)
 
 **Accessing Objects**
 You can retrieve these objects from the QWorldNode and manipulate them as needed:
-```
+```gdscript
 # Example: Iterating over all joints in the world
 for i in range(world.get_joint_count()):
     var joint = world.get_joint_at(i)
