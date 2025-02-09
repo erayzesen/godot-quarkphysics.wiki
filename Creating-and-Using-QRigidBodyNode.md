@@ -89,4 +89,4 @@ Simply put, QRigidBodyNode objects update the position, global_position, rotatio
 
 ___
 
-To learn more about all the methods and properties of QRigidBodyNode, refer to the [QRigidBodyNode page](#).
+To learn more about all the methods and properties of QRigidBodyNode, refer to the [QRigidBodyNode](#) page.
