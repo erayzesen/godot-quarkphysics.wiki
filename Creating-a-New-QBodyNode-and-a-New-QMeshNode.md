@@ -8,7 +8,7 @@ You should add a QMeshNode as a child of the previously created QBodyNode, just 
 
 Of course, all of this can also be done through code:
 
-```
+```gdscript
 #Adding QRigidBodyNode to the Scene
 var my_rigid_body=QRigidBodyNode.new()
 my_rigid_body.global_position=Vector2(20,20)
