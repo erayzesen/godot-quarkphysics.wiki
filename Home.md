@@ -12,7 +12,7 @@ Here, you will find the core working principles of the physics engine, along wit
 3. [What's QMeshNode and How it Works?](https://github.com/erayzesen/godot-quarkphysics/wiki/What's-QMeshNode-and-How-it-Works%3F)
 4. [QBodyNode and Base Features](https://github.com/erayzesen/godot-quarkphysics/wiki/QBodyNode-and-Base-Features)
 5. [Creating and Using QRigidBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QRigidBodyNode#)
-6. Creating and Using QSoftBodyNode.
+6. [Creating and Using QSoftBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QSoftBodyNode)
 7. Creating and Using QAreaBodyNode.
 8. Creating and Using QPlatformerBodyNode.
 9. Creating and Using QParticleObject.
