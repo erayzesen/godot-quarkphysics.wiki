@@ -105,3 +105,6 @@ In simple terms, regardless of their position in the physics world, particles ar
 * The `shape_matching_rate` property in the Inspector determines the intensity of this constraint.
 * If the `shape_matching_fixed_transform` property is enabled, you can manually position and rotate this shape-matching template via code, forcing the particles to align with it.
 
+___
+
+To learn more about all the methods and properties of QSoftBodyNode, refer to the [QSoftBodyNode] page(#).
