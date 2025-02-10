@@ -6,31 +6,31 @@ Additionally, QAreaBodyNode objects can remove gravity from dynamic objects with
 
 When a QBodyNode object first collides with a QAreaBodyNode, the collision_enter signal is triggered. When it exits the collision, the collision_exit signal is triggered.
 
-Below is an example of a QAreaBodyNode script that increases the player's score by 1 when collision_enter occurs and destroys itself when collision_exit occurs.
+Below is an example of a QAreaBodyNode script that increases body_count value by 1 when collision_enter occurs and decrease body_count value by 1 when collision_exit occurs.
 
 ```gdscript
 extends QAreaBodyNode
 
-var score:int=0
+var body_count:int=0
 
 func _ready() -> void:
-  #Connecting on_collisio_enter signal
+  #Connecting on_collision_enter signal
   connect("collision_enter",on_collision_enter)
 	
-  #Connecting on_collisio_exit signal
+  #Connecting on_collision_exit signal
   connect("collision_exit",on_collision_exit)
 	
 func on_collision_enter(area_body_node,collided_body_node) :
   #Checking whether the collided body is QPlatformerBodyNode 
   if collided_body_node is QPlatformerBodyNode :
-    #Increase the score
-    score+=1
+    #Increase the body count
+    body_count+=1
 	
 func on_collision_exit(area_body_node,collided_body_node) :
   #Checking whether the collided body is QPlatformerBodyNode 
   if collided_body_node is QPlatformerBodyNode :
-    #Free QAreaBodyNode
-    queue_free()
+    #Decrease the body count
+    body_count-=1
 ```
 ## QAreaBodyNode Properties in the Inspector
 * ***Gravity Free*** -`gravity_free` : Disables gravity for all dynamic objects that remain in collision with the QAreaBodyNode. This is disabled by default.
