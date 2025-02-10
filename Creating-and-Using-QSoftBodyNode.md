@@ -1,6 +1,6 @@
 QSoftBodyNode objects are a type of QBodyNode designed for soft body dynamics. Working with QSoftBodyNode objects requires much finer tuning and a solid understanding of how they function. This tutorial might be the longest one in this series, and you will gain the fundamental knowledge you need.
 
-## How to Create a QSoftBodyNode Object
+## How to Create a QSoftBodyNode Object?
 You can create a QSoftBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QSoftBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
 
 ```gdscript
