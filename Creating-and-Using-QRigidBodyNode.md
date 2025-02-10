@@ -13,7 +13,7 @@ my_rigid_body.global_position=Vector2(500,500)
 add_child(my_rigid_body)
 
 var my_mesh=QMeshRectNode.new()
-my_mesh.rectangle_size( Vector2(128,128) )
+my_mesh.rectangle_size=Vector2(128,128)
 my_rigid_body.add_child(my_mesh)
 
 
