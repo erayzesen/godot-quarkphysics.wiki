@@ -3,7 +3,7 @@ Rigid bodies are essential components in games. In QuarkPhysics, the usage struc
 ## What are the Advantages?
 Although the usage structure and basic dynamics of rigid bodies in QuarkPhysics are similar to traditional physics engines, the simulation approach is quite different, being position-based, and it offers several advantages. Firstly, we do not have abstracted speeds or force units. For example, a force applied to a rigid body in the x vector simply tells it to move by an x-pixel vector. Then, our velocity integrator (Verlet integrator) generates implicit velocity and acceleration based on this displacement information. In other words, to move a rigid body 10 pixels to the right in QuarkPhysics, you only apply a force of 10 pixels. This gives you a feeling of control similar to the simple approaches used in older 2d games.
 
-## How to Create a QRigidBodyNode Object
+## How to Create a QRigidBodyNode Object?
 
 You can create a QRigidBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QRigidBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
 
@@ -79,7 +79,7 @@ func on_pre_step() :
 ## QRigidBodyNode and the Position and Rotation Relationship with Godot's Node2D
 Simply put, QRigidBodyNode objects update the position, global_position, rotation, and global_rotation properties inherited from Node2D in every frame of the simulation. This means you cannot assign position and rotation directly to these objects through Node2D properties. However, you can still use these Node2D position and rotation properties to get the updated positions and rotations of the physics objects.
 
-## QRigidBodyNode Settings in the Inspector:
+## QRigidBodyNode Settings in the Inspector
 
 ***Fixed Rotation*** - `fixed_rotation`: With this setting, the rotation of the rigid body never changes during the simulation and remains fixed.
 
