@@ -9,7 +9,28 @@ When a QBodyNode object first collides with a QAreaBodyNode, the collision_enter
 Below is an example of a QAreaBodyNode script that increases the player's score by 1 when collision_enter occurs and destroys itself when collision_exit occurs.
 
 ```gdscript
-#Code snippet goes here
+extends QAreaBodyNode
+
+var score:int=0
+
+func _ready() -> void:
+  #Connecting on_collisio_enter signal
+  connect("collision_enter",on_collision_enter)
+	
+  #Connecting on_collisio_exit signal
+  connect("collision_exit",on_collision_exit)
+	
+func on_collision_enter(area_body_node,collided_body_node) :
+  #Checking whether the collided body is QPlatformerBodyNode 
+  if collided_body_node is QPlatformerBodyNode :
+    #Increase the score
+    score+=1
+	
+func on_collision_exit(area_body_node,collided_body_node) :
+  #Checking whether the collided body is QPlatformerBodyNode 
+  if collided_body_node is QPlatformerBodyNode :
+    #Free QAreaBodyNode
+    queue_free()
 ```
 ## QAreaBodyNode Properties in the Inspector
 * ***Gravity Free*** -`gravity_free` : Disables gravity for all dynamic objects that remain in collision with the QAreaBodyNode. This is disabled by default.
