@@ -48,7 +48,7 @@ If you don’t need this feature, you can simply disable it.
 
 For rigid body objects, which have a fixed absolute position and rotation during simulation, you can add a child Sprite or CanvasItem just like in Godot’s built-in physics engine.
 
-If you aren’t making a quick prototype or don’t need per-frame updates for vector rendering, we highly recommend disabling it for rigid bodies to save performance.
+If you aren’t making a quick prototype or don’t need per-frame updates for vector rendering, we recommend disabling it for rigid bodies to save performance.
 
 ## What is QMeshAdvancedNode?
 
