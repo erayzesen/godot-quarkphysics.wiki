@@ -1,5 +1,22 @@
 QSoftBodyNode objects are a type of QBodyNode designed for soft body dynamics. Working with QSoftBodyNode objects requires much finer tuning and a solid understanding of how they function. This tutorial might be the longest one in this series, and you will gain the fundamental knowledge you need.
 
+## How to Create a QSoftBodyNode Object
+You can create a QSoftBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QSoftBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
+
+```gdscript
+var my_soft_body=QSoftBodyNode.new()
+my_soft_body.global_position=Vector2(500,500)
+add_child(my_soft_body)
+
+var my_mesh=QMeshRectNode.new()
+my_mesh.rectangle_size=Vector2(128,128)
+my_mesh.grid=Vector2(2,2)
+my_soft_body.add_child(my_mesh)
+
+
+```
+
+
 ## How Does QSoftBodyNode Work?
 QSoftBodyNode objects apply constraints (such as `QSpringObject`, `QAngleConstraintObject`, etc.) between the free-moving particles of their child `QMeshNode` objects and, if desired, enforce certain approaches that enable them to move together in an organized manner (such as `Area Preserving`, `Shape Matching`, `Self Collisions`, etc.).
 
