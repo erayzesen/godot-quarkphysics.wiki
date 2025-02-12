@@ -100,7 +100,7 @@ Thus, QPlatformerBodyNode not only provides predefined abstracted behaviors but 
 
 ## Can I Develop a Platformer Character Without QPlatformerBodyNode?
 
-Of course! Platformer games can have many different movement styles beyond the conventional mechanics targeted by QPlatformerBodyNode. If QPlatformerBodyNode does not align with your intended character controller, you can inherit from QBodyNode and develop your own node tailored to your needs.
+Of course. If QPlatformerBodyNode is far from the mechanics and behaviors required for your game, you can create your own platformer character by inheriting from the desired QBodyNode type.
 
 ## QPlatformerBodyNode Inspector Properties
 
