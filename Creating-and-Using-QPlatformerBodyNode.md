@@ -122,3 +122,6 @@ Of course! Platformer games can have many different movement styles beyond the c
 - **Moving Floor Snap Offset** - `moving_floor_snap_offset`: Determines the maximum vertical distance required for the character to snap onto moving platforms. Default is `10`.
 - **Floor Max Angle Degree** - `floor_max_angle_degree`: Defines the maximum angle the character can walk on without sliding. Default is `45` degrees. If a platform has a steeper angle, the character will slide.
 
+___
+
+To learn more about all the methods and properties of QPlatformerBodyNode, refer to the [QPlatformerBodyNode](#) page.
