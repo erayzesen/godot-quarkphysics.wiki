@@ -11,7 +11,7 @@ It has a `gravity` parameter, which determines the movement direction. Based on 
 - The `walk()` method moves the character on the horizontal axis.
 - The `jump()` method makes the character perform a jump on the vertical axis.
 
-It automatically handles movement on slopes and sticking to moving platforms based on the configurations you set. Additionally, it provides various methods to query the surrounding physics world and control the horizontal and vertical velocities.
+It automatically handles movement on slopes and sticking to moving platforms based on the configurations you set. Additionally, it provides various methods to query the surrounding physics world( `get_left_wall(offset)`, `get_right_wall(offset)`, `get_floor(offset)`, `get_ceiling(offset)` ) and control the horizontal and vertical velocities.
 
 ## How to Use QPlatformerBodyNode?
 
