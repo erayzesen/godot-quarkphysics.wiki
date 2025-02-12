@@ -38,10 +38,10 @@ func _physics_properties(delta: float) :
 
 ```
 
-However, an important point to note is that the default `jump()` function works based on built-in platformer logic. By default:
+However, an important point to note is that the default `jump(force:float,unconditional:bool)` function works based on built-in platformer logic if you set `unconditional` parameter as false. In this situation:
 - The character must be on the ground to jump again.
-- The character can jump a maximum of two times.
-- A cooldown exists between jumps.
+- The character can jump a maximum of `max_jump_count` times.
+- The character waits `jump_duration_frame_count` frames between two jump triggers.
 
 But how can we implement a jump independently of these predefined conditions? How can we take full control over the character’s velocity for a custom mechanic?
 
