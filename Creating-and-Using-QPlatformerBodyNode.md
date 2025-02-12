@@ -26,7 +26,7 @@ func _ready() -> void:
   pass
 
 func _physics_properties(delta: float) :
-  #Walk
+  #Walk Method: walk(side:int)
   var walk_side=int(Input.is_action_pressed("ui_right"))-int(Input.is_action_pressed("ui_left"))
   walk(walk_side)
   #Jump Method : jump(force:float, unconditional:bool)
