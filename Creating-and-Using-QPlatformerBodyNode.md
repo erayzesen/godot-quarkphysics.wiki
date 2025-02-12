@@ -6,13 +6,13 @@ How to Create a QPlatformerBodyNode?
 You can create a QPlatformerBodyNode object by adding it to the scene tree just like any other node. If you add child nodes such as QMeshRectNode, QMeshPolygonNode, QMeshCircleNode, or custom-designed QMeshAdvancedNode under it, your QPlatformerBodyNode will be ready to work in the basic sense. You can also make the necessary adjustments via the Inspector. Additionally, it is possible to add it via code.
 
 ```gdscript 
-var my_player=QPlatformerBodyNode.new()
-my_player.global_position=Vector2(500,500)
-add_child(my_player)
+var player=QPlatformerBodyNode.new()
+player.global_position=Vector2(500,500)
+add_child(player)
 
 var my_mesh=QMeshRectNode.new()
 my_mesh.rectangle_size=Vector2(128,128)
-my_player.add_child(my_mesh)
+player.add_child(my_mesh)
 
 
 ```
