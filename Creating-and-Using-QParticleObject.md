@@ -95,13 +95,21 @@ In simple terms, a particle's velocity is implicitly derived from the difference
 You can:
 
 * Use it to calculate the particle’s current velocity,
-
+```gdscript
+var particle_velocity=my_particle.get_global_position()-my_particle.get_previous_global_position()
+```
 * Zero out the velocity by making 
 ```gdscript
-my_particle.set_previous_global_position (my_particle.get_global_position() ),
+my_particle.set_previous_global_position (my_particle.get_global_position() )
 ```
 
 * Set it to a value offset from the current global position to apply velocity manually.
+```gdscript
+var my_velocity=Vector2.UP*10
+# Apply velocity to the particle
+my_particle.set_previous_global_position( my_particle.get_global_position()-my_velocity )
+
+```
 
 You’ll rarely need to touch this, but it’s important to understand the logic behind it in case a situation arises.
 
