@@ -15,7 +15,7 @@ Here, you will find the core working principles of the physics engine, along wit
 6. [Creating and Using QSoftBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QSoftBodyNode)
 7. [Creating and Using QAreaBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QAreaBodyNode)
 8. [Creating and Using QPlatformerBodyNode](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QPlatformerBodyNode)
-9. Creating and Using QParticleObject.
+9. [Creating and Using QParticleObject](https://github.com/erayzesen/godot-quarkphysics/wiki/Creating-and-Using-QParticleObject)
 10. Creating and Using QRaycastObject.
 11. Creating and Using QJointObject.
 12. Creating and Using QSpringObject.
