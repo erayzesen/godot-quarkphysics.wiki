@@ -2,7 +2,6 @@
 
 **QRaycastObject** instances allow you to cast a ray into the physics world and retrieve detailed collision information from all objects the ray intersects — ordered from the closest to the farthest hit point.
 
----
 
 ## How to Create a QRaycastObject
 
@@ -45,7 +44,6 @@ my_raycast.set_rotation(new_rotation) #to retrieve : get_rotation()
 
 ```
 
----
 
 ## How to Get Collision Information
 
