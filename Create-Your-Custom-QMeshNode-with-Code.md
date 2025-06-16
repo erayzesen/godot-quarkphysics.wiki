@@ -1,4 +1,4 @@
-In this tutorial, we will create our own custom rectangle `QMeshNode` using **GDScript** to better understand and master the functionality of QMeshNode in QuarkPhysics. We will start by creating particles, then establish spring connections, define our polygon, and subsequently define our UV polygons. Next, we will enable the vector render feature and apply the Godot logo texture to it. Finally, we will attach this to a QRigidBodyNode object that we create. All of this will be accomplished using GDScript.
+In this tutorial, we will create our own custom rectangle `QMeshNode` using **GDScript** to better understand and master the functionality of QMeshNode in QuarkPhysics. We will start by creating particles, then establish spring connections, define our polygon, and subsequently define our UV polygons. Next, we will enable the vector render feature and apply the Godot logo texture to it. Finally, we will attach this to a QSoftBodyNode that we create. All of this will be accomplished using GDScript.
 
 ## Step 1: Add a QWorldNode to Our Scene
 
