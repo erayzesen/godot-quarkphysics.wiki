@@ -4,6 +4,8 @@ If you want to create constraints between `QSoftBodyNode` objects, please refer 
 
 ## How to Create a QJointObject
 
+`QJointObject` instances are not part of the scene tree; they are created via code. You don't need to manually delete them. If Godot finds no references to them, they will be automatically removed.
+
 To create and configure a `QJointObject`, you need at least one `QRigidBodyNode` instance. The reason only one is required is because you can create a joint between a `QRigidBodyNode` and a fixed point in the physics world, not necessarily another rigid body.
 
 `QJointObject` provides practical and versatile configuration options depending on your needs. Once configured, it must be added to the physics world.
