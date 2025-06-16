@@ -5,6 +5,8 @@
 
 ## How to Create a QRaycastObject
 
+`QRaycastObject` instances are not part of the scene tree; they are created via code. You don't need to manually delete them. If Godot finds no references to them, they will be automatically removed.
+
 To use a `QRaycastObject`, you need to set up 4 main properties:
 
 - **position**:  
