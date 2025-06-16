@@ -3,10 +3,14 @@ In this tutorial, we will create our own custom rectangle `QMeshNode` using **GD
 ## Step 1: Add a QWorldNode to Our Scene
 
 To make QuarkPhysics work, we need to add a QWorldNode under the root node of our scene.
+ 
+## Step 2: Add a Floor to the Scene
+Add a QRigidBodyNode to the scene and name it Floor. Set its mode to 'Static', then add a QMeshRectNode as a child to represent the ground with the appropriate dimensions. Finally, position it at the bottom of the scene.
 
-## Step 2: Attach a Script to the Scene's Root Node
+## Step 3: Attach a Script to the Scene's Root Node
+We will attach a script to the root node of our scene and begin writing our code.
 
-We will attach a script to the root node of our scene and begin writing our code. 
+## Step 4: Coding 
 ```gdscript
 extends Node2D
 
