@@ -26,8 +26,8 @@ func _ready() -> void:
 	var my_body:QSoftBodyNode=QSoftBodyNode.new()
 	#Set body position
 	my_body.global_position=Vector2(100,200)
-	#Activate Area Preserving Feature
-	my_body.area_preserving=true
+	#Activate Shape Matching Feature
+	my_body.shape_matching=true
 	#Set rigidity
 	my_body.rigidity=0.1
 	#Add body to the scene
@@ -59,23 +59,23 @@ func _ready() -> void:
 	my_mesh.add_particle(particle_3)
 	
 	#Create springs and add to the mesh
-	#a to b
+	#0 to 1
 	var spring_0:QSpringObject=QSpringObject.new()
 	spring_0.configure_with_current_distance(particle_0,particle_1,false)
 	my_mesh.add_spring(spring_0)
-	#b to c
+	#1 to 2
 	var spring_1:QSpringObject=QSpringObject.new()
 	spring_1.configure_with_current_distance(particle_1,particle_2,false)
 	my_mesh.add_spring(spring_1)
-	#c to d
+	#2 to 3
 	var spring_2:QSpringObject=QSpringObject.new()
 	spring_2.configure_with_current_distance(particle_2,particle_3,false)
 	my_mesh.add_spring(spring_2)
-	#d to a
+	#3 to 0
 	var spring_3:QSpringObject=QSpringObject.new()
 	spring_3.configure_with_current_distance(particle_3,particle_0,false)
 	my_mesh.add_spring(spring_3)
-	#a to c (cross spring)
+	#0 to 2 (cross spring)
 	var spring_4:QSpringObject=QSpringObject.new()
 	spring_4.configure_with_current_distance(particle_0,particle_2,false)
 	my_mesh.add_spring(spring_4)
