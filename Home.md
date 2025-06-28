@@ -4,7 +4,7 @@ QuarkPhysics is a 2D physics engine designed for games. Its goal is to provide a
 
 QuarkPhysics has a greater mission—it is not a closed-box system that works in isolation. If you understand how it works, you can add the features and constraints you need without breaking the simulation, just like built-in functionalities. This is crucial for game development; it’s not just you adapting to the physics engine—the physics engine should adapt to you.
 
-## Fundamentals:
+## Fundamentals
 Here, you will find the core working principles of the physics engine, along with tutorials for the most common use cases.
 
 1. [Getting Started: Creating a Physics World](https://github.com/erayzesen/godot-quarkphysics/wiki/Getting-Started:-Creating-a-Physics-World.) 
