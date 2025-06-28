@@ -87,6 +87,3 @@ Simply put, QRigidBodyNode objects update the position, global_position, rotatio
 
 ***Kinematic Collisions*** - `kinematic_collisions`: By default, a kinematic rigid body does not react to collisions with other kinematic rigid bodies. If the object is set to kinematic and kinematic_collisions is set to true, it will be affected by collisions with other kinematic objects.
 
-___
-
-To learn more about all the methods and properties of QRigidBodyNode, refer to the [QRigidBodyNode](#) page.
