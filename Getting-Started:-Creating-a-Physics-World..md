@@ -140,4 +140,3 @@ for i in range(world.get_spring_count()):
     spring.set_rigidity(0.1)
 ```
 
-For a detailed explanation of all methods and properties of QWorldNode, please refer to the `QWorldNode documentation` page
