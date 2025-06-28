@@ -23,21 +23,6 @@ Here, you will find the core working principles of the physics engine, along wit
 14. [Create Your Custom QMeshNode with Code](https://github.com/erayzesen/godot-quarkphysics/wiki/Create-Your-Custom-QMeshNode-with-Code)
  
 
-## Nodes and Objects(GDScript API): 
-This section contains the API documentation and descriptions of the nodes and objects in the QuarkPhysics plugin.
-
-* QWorldNode
-* QBodyNode
-  * QRigidBodyNode
-  * QSoftBodyNode
-  * QAreaBodyNode
-  * QPlatformerBodyNode
-* QMeshNode
-* QRaycastObject
-* QParticleObject
-* QJointObject
-* QSpringObject
-* QAngleConstraintObject
 
 
 
