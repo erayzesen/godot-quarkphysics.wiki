@@ -52,7 +52,4 @@ func on_collision_exit(area_body_node,collided_body_node) :
 * ***Gravity Free*** -`gravity_free` : Disables gravity for all dynamic objects that remain in collision with the QAreaBodyNode. This is disabled by default.
 * ***Linear Force to Apply*** -`linear_force_to_apply` : Applies a specified force to all dynamic objects that remain in collision with the QAreaBodyNode every frame. The default value is Vector2(0,0).
 
-___
-
-To learn more about all the methods and properties of QAreaBodyNode, refer to the [QAreaBodyNode](#) page.
 
