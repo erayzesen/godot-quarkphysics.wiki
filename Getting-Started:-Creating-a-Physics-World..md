@@ -39,7 +39,7 @@ When enabled, QBodyNode objects that remain stationary can be put to sleep to im
 Sets the default time scale for the physics world. All movements and constraints of QBodyNode objects will be affected by this scale. The default value is 1.0.
 
 * **Soft Body Collision Hysteresis** - `soft_body_collision_hysteresis`
-Determines the global hysteresis factor for soft body vs soft body collisions. Controls how reactive soft bodies are in exceptional stress cases (compressed, fast, piled). High values prevent overlaps but cause aggressive behavior; low values allow some collision ignoring with calmer response. The value ranges from 0.0 to 1.0. Default is 0.2.
+Determines the global hysteresis factor for soft body vs soft body collisions.This only affects exceptional stress cases (e.g. when bodies are compressed,moving fast, or heavily stacked). Controls how reactive soft bodies become in such conditions. High values prevent overlaps but may cause aggressive separation behavior; low values allow calmer responses but may lead to brief overlap or missed collisions. The value ranges from 0.0 to 1.0. Default is 0.2.
 
 * **Enable BroadPhase** - `enable_broadphase`
 Determines whether the BroadPhase optimization method (Sweep & Prune) is used for performance improvements. If disabled, the engine will use Brute-Force, where every object is directly tested against every other object using AABB checks. The default setting is enabled, and disabling it is not recommended.
