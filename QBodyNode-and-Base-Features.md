@@ -71,3 +71,58 @@ Every QBodyNode instance shares a common set of physics properties that define i
 * ***Air Friction*** - `air_friction` : The object's air resistance coefficient, ranging from 0.0 to 1.0. Default is 0.01.
 
 * ***Restitution*** -`restitution` : Defines how much energy the object retains upon collision. This is used for elastic collisions and bouncing objects. Ranges from 0.0 to 1.0, with a default of 0.0.
+
+## Tracking and Managing Collisions  
+
+To manage collisions, the QuarkPhysics extension provides two mechanisms: the `collision` signal and the overridable `_on_collision` virtual method.  
+
+When a `QBodyNode` instance collides with another `QBodyNode` in the world, both the `_on_collision` method and the `collision` signal are triggered. In both cases, collision information is passed to you in the same format through a `Dictionary` parameter called `info`.  
+
+It is important to understand the structure of the `info` parameter. 
+
+### `info` Dictionary structure  
+
+| Key          | Type        | Description                                                                 |
+|--------------|-------------|-----------------------------------------------------------------------------|
+| `position`   | `Vector2`   | The world position where the collision occurred.                            |
+| `body`       | `QBodyNode` | The other body involved in the collision.                                   |
+| `normal`     | `Vector2`   | The collision normal, pointing away from the other body.                    |
+| `penetration`| `float`     | The penetration depth of the collision.                                     |
+
+
+#### Example: overriding `_on_collision`  
+
+```gdscript
+func _on_collision(info: Dictionary) -> bool:
+    # Cancel collision resolution if the other body is in the "ghosts" group
+    if info["body"].is_in_group("ghosts"):
+        return false
+    return true
+```
+#### Example: using `collision` signal
+```gdscript
+func _ready() :
+	my_body.connect("collision", on_body_collided)
+
+func on_body_collided(body_node,info) :
+	#body_node: The body that triggered the collision signal.
+	#The collided body
+	var collided_body=info["body"]
+	#The position of the collision 
+	var collision_position=info["position"]
+	#The normal of the collision 
+	var collision_normal=info["normal"]
+	#The penetration depth of the collision 
+	var collision_penetration=info["penetration"]
+```
+  
+
+The `_on_collision` virtual method and the `collision` signal have different advantages.  
+
+- `_on_collision` is a local virtual function that can be overridden and is triggered **before** the collision is resolved. It expects a boolean return value. This return value determines whether the collision will be resolved. If `false` is returned, the collision will not be resolved.  
+  This is useful when you want to implement your own custom collision resolution, or when you want to conditionally allow or deny resolution based on collision data.  
+
+- The `collision` signal, on the other hand, allows you to connect to any `QBodyNode`'s signal from any node and receive information about collisions with other objects. You can even connect the signal of multiple `QBodyNode` instances to a single function. However, unlike `_on_collision`, the signal does not allow you to control whether the collision will be resolved.  
+
+In terms of order, the `collision` signal is emitted first, and then the `_on_collision` virtual method is triggered.
+
